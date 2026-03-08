@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-box text-center">
+    <h1 class="text-primary mb-3">Welcome to Clinic Appointment Booking System</h1>
+    <p class="lead">
+        Patients can book appointments and doctors can manage schedules and send email reminders.
+    </p>
+
+    {% if session.get("role") == "patient" %}
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-success mt-3">Go to Patient Dashboard</a>
+
+    {% elif session.get("role") == "doctor" %}
+        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-success mt-3">Go to Doctor Dashboard</a>
+
+    {% else %}
+        <a href="{{ url_for('patient_login') }}" class="btn btn-primary mt-3 me-2">Patient Login</a>
+        <a href="{{ url_for('doctor_login') }}" class="btn btn-warning mt-3">Doctor Login</a>
+    {% endif %}
+</div>
+{% endblock %}

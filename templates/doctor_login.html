@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm p-4">
+            <h2 class="text-primary mb-4">Doctor Login</h2>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-warning">Login</button>
+            </form>
+
+            <hr>
+            <p class="mb-0"><strong>  doctor login:</strong></p>
+            <p>Email: doctor1@gmail.com | Password: 1234</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

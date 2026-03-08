@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mb-4">
+    <h2 class="text-primary mb-3">Book Appointment</h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label>Select Slot</label>
+            <select name="slot_id" class="form-select" required>
+                <option value="">-- Select Slot --</option>
+                {% for slot in available_slots %}
+                    <option value="{{ slot.id }}">
+                        {{ slot.doctor.name }} ({{ slot.doctor.specialization }}) - {{ slot.slot_date }} at {{ slot.slot_time }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Reason for Visit</label>
+            <input type="text" name="reason" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Book Appointment</button>
+    </form>
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+    <h3 class="mb-3">Available Slots</h3>
+
+    {% if available_slots %}
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in available_slots %}
+                <tr>
+                    <td>{{ slot.doctor.name }}</td>
+                    <td>{{ slot.doctor.specialization }}</td>
+                    <td>{{ slot.slot_date }}</td>
+                    <td>{{ slot.slot_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-danger">No slots available.</p>
+    {% endif %}
+</div>
+
+<div class="card shadow-sm p-4">
+    <h3 class="mb-3">My Appointments</h3>
+
+    {% if my_appointments %}
+        <table class="table table-bordered table-striped">
+            <thead class="table-success">
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Reminder</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in my_appointments %}
+                <tr>
+                    <td>{{ appointment.doctor.name }}</td>
+                    <td>{{ appointment.slot.slot_date }}</td>
+                    <td>{{ appointment.slot.slot_time }}</td>
+                    <td>{{ appointment.reason }}</td>
+                    <td>{{ appointment.status }}</td>
+                    <td>
+                        {% if appointment.reminder_sent %}
+                            Sent
+                        {% else %}
+                            Not Sent
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No appointments booked yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

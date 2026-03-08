@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 mb-4">
+            <h2 class="text-primary mb-3">Add Slot</h2>
+
+            <form method="POST" action="{{ url_for('add_slot') }}">
+                <div class="mb-3">
+                    <label>Date</label>
+                    <input type="date" name="slot_date" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Time</label>
+                    <input type="time" name="slot_time" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Slot</button>
+            </form>
+        </div>
+
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3">Free Slots</h3>
+
+            {% if free_slots %}
+                <table class="table table-bordered table-striped">
+                    <thead class="table-warning">
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for slot in free_slots %}
+                        <tr>
+                            <td>{{ slot.slot_date }}</td>
+                            <td>{{ slot.slot_time }}</td>
+                            <td>
+                                <a href="{{ url_for('delete_slot', slot_id=slot.id) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Delete this slot?')">
+                                   Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No free slots available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4">
+            <h2 class="text-success mb-3">Appointments</h2>
+
+            {% if appointments %}
+                <table class="table table-bordered table-striped">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Reminder</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.patient.name }}</td>
+                            <td>{{ appointment.slot.slot_date }}</td>
+                            <td>{{ appointment.slot.slot_time }}</td>
+                            <td>{{ appointment.reason }}</td>
+                            <td>{{ appointment.status }}</td>
+                            <td>
+                                {% if appointment.reminder_sent %}
+                                    Sent
+                                {% else %}
+                                    Not Sent
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('update_status', appointment_id=appointment.id, new_status='Completed') }}"
+                                   class="btn btn-success btn-sm mb-1">Complete</a>
+
+                                <a href="{{ url_for('update_status', appointment_id=appointment.id, new_status='Cancelled') }}"
+                                   class="btn btn-danger btn-sm mb-1">Cancel</a>
+
+                                <a href="{{ url_for('send_reminder', appointment_id=appointment.id) }}"
+                                   class="btn btn-info btn-sm mb-1">Send Reminder</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No appointments yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
